@@ -5,8 +5,13 @@ import { PiezaModel } from '../models/Schema.ts';
 export class repositoryPiezas {
     readonly URI: string;
 
-    constructor() {
-        this.URI = 'mongodb://localhost:27017/Tienda_Tópicos';
+    constructor(URL_BD : string | undefined) {
+        if(URL_BD){
+            this.URI = URL_BD;
+        }else{
+            this.URI = "";
+        }
+        
     }
 
     async conectaraBD(): Promise<void> {

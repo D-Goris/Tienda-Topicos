@@ -2,13 +2,16 @@ import { repositoryPiezas } from '../repository/repository.Piezas.ts';
 import { Pieza } from '../models/Pieza.ts';
 import { ObjectId } from 'mongodb';
 
-//Este archivo sirve solo para poblar la b/d de datos si esta vacio, posiblemente tendramos que buscar una mejor manera en el futuro pero por ahora se queda así para ir probando
-// Si se quiere apagar la b/d, el comando es: docker compose down
-//SI se quiere no solo apagar si no tambien eliminar los datos de la b/d, el comando es: docker compose down -v
+//Este archivo sirve solo para poblar la b/d de datos si esta vacio, posiblemente tendramos que buscar 
+//una mejor manera en el futuro pero por ahora se queda así para ir probando
+
+const {
+    URL_BD
+} = process.env
 
 async function poblarBaseDeDatos() {
     
-    const repo = new repositoryPiezas();
+    const repo = new repositoryPiezas(URL_BD);
     const piezasExistentes = await repo.leerTabla();
 
     if (piezasExistentes.length > 0) {
