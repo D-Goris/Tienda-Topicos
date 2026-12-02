@@ -11,7 +11,7 @@ Antes de comenzar, asegurense de tener instalados en su computadora:
 2. Configuración del entorno
 
 - Variables de entorno: creen un archivo llamado `.env` en la raíz del proyecto y copien y peguen dentro de el la siguiente información:
-  RUTA_BASE_API='/api/v1'
+  RUTA_BASE_API='/api/v1/tienda'
   PORT=3000
   URL_BD='mongodb://localhost:27017/Tienda_Tópicos'
 
