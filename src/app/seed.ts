@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { repositoryPiezas } from '../repository/repository.Piezas.ts';
 import { Pieza } from '../models/Pieza.ts';
 import { ObjectId } from 'mongodb';
@@ -5,12 +6,12 @@ import { ObjectId } from 'mongodb';
 //Este archivo sirve solo para poblar la b/d de datos si esta vacio, posiblemente tendramos que buscar 
 //una mejor manera en el futuro pero por ahora se queda así para ir probando
 
-const {
+const{
     URL_BD
-} = process.env
+} = process.env;
 
 async function poblarBaseDeDatos() {
-    
+    if(URL_BD){
     const repo = new repositoryPiezas(URL_BD);
     const piezasExistentes = await repo.leerTabla();
 
@@ -35,5 +36,5 @@ async function poblarBaseDeDatos() {
     
     await repo.cerrarConexion();
     }
-
+    }
 poblarBaseDeDatos();

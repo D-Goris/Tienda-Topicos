@@ -1,4 +1,6 @@
+import 'dotenv/config';
 import Server from './server.ts'; 
+
 const{
     RUTA_BASE_API,
     PORT

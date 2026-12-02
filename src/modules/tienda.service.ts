@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { Pieza } from "../models/Pieza.ts"
 import type {transaccion, tipoTransaccion} from "../models/Transaccion.ts";
 import {Historial_transacciones} from "../models/Transaccion.ts";
